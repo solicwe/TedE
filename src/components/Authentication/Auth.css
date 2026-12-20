@@ -1,0 +1,268 @@
+/* =========================================================
+   SIGN UP FORM STYLES
+   ========================================================= */
+
+/* Main scrollable container */
+.scroll-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px 25px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+.scroll-wrap::-webkit-scrollbar { 
+  width: 8px; 
+}
+
+.scroll-wrap::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.scroll-wrap::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4a0000, #1a0000);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.scroll-wrap::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6a0000, #2a0000);
+}
+
+/* Form container */
+.form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 35px 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Form heading */
+.form-wrap h2 {
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  margin: 0 0 20px 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Input group for better organization */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Labels */
+.form-wrap label {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+/* Input and select fields */
+.form-wrap input,
+.form-wrap select {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0 16px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-wrap select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23333' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* Focus state */
+.form-wrap input:focus,
+.form-wrap select:focus {
+  border-color: #cc0000;
+  box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.2),
+              inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+  background: #fff;
+}
+
+/* Placeholder styling */
+.form-wrap input::placeholder {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Primary button */
+.primary-btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cc0000, #990000);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.primary-btn:hover {
+  background: linear-gradient(135deg, #dd0000, #aa0000);
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.primary-btn:hover::before {
+  left: 100%;
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(204, 0, 0, 0.3);
+}
+
+.primary-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Back link */
+.link {
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.link:hover { 
+  color: #ff6666;
+  text-decoration: underline;
+}
+
+/* Error messages */
+.error {
+  color: #ff4444;
+  font-size: 0.8rem;
+  margin-top: -8px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  padding-left: 4px;
+}
+
+/* API message */
+.api-msg,
+.form-wrap > p {
+  color: #fff;
+  text-align: center;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .form-wrap {
+    padding: 30px 25px;
+    max-width: 90%;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-wrap {
+    padding: 20px 15px;
+  }
+
+  .form-wrap {
+    padding: 25px 20px;
+  }
+
+  .form-wrap h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-wrap label {
+    font-size: 0.9rem;
+  }
+
+  .form-wrap input,
+  .form-wrap select {
+    height: 42px;
+    font-size: 0.9rem;
+  }
+
+  .primary-btn {
+    height: 46px;
+    font-size: 0.95rem;
+  }
+
+  
+
+
+}

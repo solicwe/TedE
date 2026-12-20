@@ -1,0 +1,543 @@
+/* Shared look for every screen. Loaded last, so it wins over the per-screen files
+   where they disagreed (titles, buttons, fields, messages, tables). */
+
+:root {
+  --red: #e00000;
+  --red-dark: #8f0000;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.16);
+  --panel: rgba(0, 0, 0, 0.38);
+  --ok: #4ade80;
+  --bad: #fca5a5;
+  --radius: 12px;
+  --logo-room: 56px;
+  --font: "Poppins", "Noto Sans Thai", "Leelawadee UI", "Thonburi", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body,
+button,
+input,
+select {
+  font-family: var(--font);
+}
+
+/* index.css turned every focus outline off; keyboard users need to see where they are. */
+:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px;
+}
+input,
+textarea {
+  user-select: text !important;
+}
+
+/* --- Logo: sits on the top edge of the box once it opens --- */
+.logo.moved {
+  top: calc(50% - min(80vh, 700px) / 2 + 4px);
+  transform: translate(-50%, -50%) scale(0.42);
+}
+
+/* --- Room under the logo, the same on every screen --- */
+.inner-bg {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--logo-room);
+}
+.inner-bg > * {
+  flex: 1;
+  min-height: 0;
+}
+.inner-bg > .calculator-panel-container {
+  position: relative;
+  height: auto;
+}
+
+/* --- Titles --- */
+.inner-bg .calculator-title,
+.inner-bg .leaderboard-title,
+.inner-bg .files-title,
+.inner-bg .form-wrap h2 {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  margin: 0 0 6px;
+}
+.gpa-subtitle,
+.files-sub {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* --- Buttons --- */
+.inner-bg .red-btn,
+.inner-bg .primary-btn {
+  background: linear-gradient(135deg, #d40000, var(--red-dark));
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: none;
+  box-shadow: 0 4px 14px rgba(200, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.inner-bg .primary-btn {
+  height: auto;
+}
+.inner-bg .red-btn:hover:not(:disabled),
+.inner-bg .primary-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+.inner-bg .red-btn:active:not(:disabled),
+.inner-bg .primary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.inner-bg .red-btn:disabled,
+.inner-bg .primary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.inner-bg .red-btn.ghost,
+.inner-bg .ghost-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  box-shadow: none;
+}
+.inner-bg .ghost-btn {
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.inner-bg .ghost-btn:hover,
+.inner-bg .red-btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.inner-bg .red-btn.small {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+.inner-bg .link {
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  margin-top: 6px;
+  align-self: center;
+}
+.inner-bg .link:hover {
+  color: #ffb3b3;
+}
+.inner-bg .link.small {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+/* --- Fields: one dark style everywhere --- */
+.inner-bg input:not([type="checkbox"]):not([type="radio"]),
+.inner-bg select {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.inner-bg select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+.inner-bg input:focus,
+.inner-bg select:focus {
+  border-color: #ff5c5c;
+  background-color: rgba(0, 0, 0, 0.6);
+  transform: none;
+}
+.inner-bg input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+.inner-bg select:disabled {
+  opacity: 0.5;
+}
+.inner-bg option {
+  background: #1a0000;
+  color: #fff;
+}
+
+/* --- Messages --- */
+.calculator-msg,
+.form-msg,
+.profile-msg,
+.files-msg,
+.leaderboard-note {
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+}
+.calculator-msg.success,
+.profile-msg.success {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: var(--ok);
+}
+.calculator-msg.error,
+.profile-msg.error,
+.form-wrap .form-msg {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: var(--bad);
+}
+
+/* --- Login: sample-data note --- */
+.demo-note {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.demo-note .ghost-btn {
+  justify-self: start;
+}
+
+/* --- GPA calculator --- */
+.gpa-select-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.gpa-select-row .glass-label {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+.gpa-select-row .select-course {
+  width: 100%;
+}
+.gpa-select-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+.gpa-select-buttons .red-btn {
+  width: auto;
+  white-space: nowrap;
+}
+.gpa-table-header.gpa-grid,
+.gpa-table-row.gpa-grid {
+  display: grid;
+  grid-template-columns: 104px 112px minmax(140px, 1fr) 64px 92px 60px;
+  gap: 8px;
+  align-items: center;
+}
+.gpa-table-header.gpax-grid,
+.gpa-table-row.gpax-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.gpa-table-row .glass-input {
+  width: 100%;
+  height: 36px;
+  font-size: 0.85rem;
+}
+.gpa-text-muted {
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 0;
+}
+.trend-up {
+  color: var(--ok);
+}
+.trend-down {
+  color: var(--bad);
+}
+
+/* --- GPA chart --- */
+.term-chart {
+  margin: 14px 0;
+  padding: 12px 12px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.term-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+}
+.term-chart-grid {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+.term-chart-axis {
+  fill: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+}
+.term-chart-line {
+  fill: none;
+  stroke: #ff5c5c;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.term-chart-dot {
+  fill: #fff;
+  stroke: #ff3b3b;
+  stroke-width: 3;
+}
+.term-chart-value {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.term-chart figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* --- Files --- */
+.term-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+.term-summary strong {
+  color: #fff;
+}
+
+/* --- Dashboard: profile card and menu cards --- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.dash-profile {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.dash-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dash-profile-head img {
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: rgba(0, 0, 0, 0.5);
+}
+.dash-profile-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dash-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.dash-info dt {
+  color: var(--muted);
+}
+.dash-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dash-profile .ghost-btn {
+  justify-self: start;
+}
+.dash-edit {
+  display: grid;
+  gap: 10px;
+}
+.dash-edit label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dash-edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+.dash-edit-buttons .red-btn {
+  flex: 1;
+}
+.dash-menu {
+  display: grid;
+  gap: 12px;
+}
+.inner-bg .dash-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.dash-item img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.dash-item strong {
+  display: block;
+  font-size: 1rem;
+}
+.dash-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+.inner-bg .dash-item:hover {
+  border-color: rgba(255, 92, 92, 0.8);
+  background: rgba(60, 0, 0, 0.6);
+}
+.inner-bg .dash-item:active {
+  transform: scale(0.98);
+}
+.calculator-panel-container > .gpa-subtitle {
+  margin: 0 0 12px;
+}
+.inner-bg .calculator-panel-container > .red-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* --- Sign-in and sign-up: the same dark panel as the other screens, fits without scrolling on a laptop --- */
+.inner-bg .scroll-wrap {
+  padding: 12px 16px;
+}
+.inner-bg .form-wrap {
+  margin: auto 0;
+  gap: 8px;
+  padding: 22px 28px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25);
+}
+.inner-bg .form-wrap h2 {
+  margin-bottom: 8px;
+}
+
+/* --- Phones --- */
+@media (max-width: 768px) {
+  :root {
+    --logo-room: 48px;
+  }
+  .logo.moved {
+    top: calc(5vh + 6px);
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  .gpa-table-row .glass-input {
+    padding: 0 22px 0 8px;
+    background-position: right 6px center;
+  }
+  .term-chart-axis {
+    font-size: 20px;
+  }
+  .term-chart-value {
+    font-size: 22px;
+  }
+  .gpa-select-row {
+    grid-template-columns: 1fr;
+  }
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-menu {
+    order: -1;
+  }
+  .gpa-select-buttons .red-btn {
+    flex: 1;
+  }
+  .gpa-table-header.gpa-grid {
+    display: none;
+  }
+  /* Each course becomes a small card: name and credits on top, then year, term, grade and delete. */
+  .gpa-table-row.gpa-grid {
+    grid-template-columns: 1fr 1fr 1fr auto;
+    grid-template-areas:
+      "name name name credit"
+      "year sem grade del";
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+  }
+  .gpa-table-row.gpa-grid > span:nth-child(1) { grid-area: year; }
+  .gpa-table-row.gpa-grid > span:nth-child(2) { grid-area: sem; }
+  .gpa-table-row.gpa-grid > span:nth-child(3) { grid-area: name; }
+  .gpa-table-row.gpa-grid > span:nth-child(4) { grid-area: credit; }
+  .gpa-table-row.gpa-grid > span:nth-child(5) { grid-area: grade; }
+  .gpa-table-row.gpa-grid > span:nth-child(6) { grid-area: del; }
+  .gpa-table-row.gpa-grid > span:nth-child(4)::after {
+    content: " หน่วยกิต";
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .gpa-table-header.gpax-grid,
+  .gpa-table-row.gpax-grid {
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

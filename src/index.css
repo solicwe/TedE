@@ -1,0 +1,145 @@
+/* =========================================================
+ 🧱 ZONE 1 : RESET & BASE SETUP
+-----------------------------------------------------------*/
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html, body, #root { 
+  height: 100%; 
+}
+
+html, body {
+  background: #0a0a0a;
+  font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
+}
+
+canvas { 
+  display: block; 
+  width: 100%; 
+  height: 100%; 
+}
+
+/* =========================================================
+ 🪟 ZONE 2 : CENTER BOX
+-----------------------------------------------------------*/
+.center-box {
+  position: fixed;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%) scaleY(0);
+  width: min(85vw, 1200px);
+  height: min(80vh, 700px);
+  border-radius: 25px;
+  overflow: hidden;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to top, rgb(255, 0, 0), rgb(255,255,255));
+  backdrop-filter: blur(3px) saturate(90%);
+  -webkit-backdrop-filter: blur(3px) saturate(90%);
+  pointer-events: none;
+  opacity: 0;
+ transition: all 0.4s ease-in-out; /* 👈 ต้องตรงกับ setTimeout(400) */
+}
+
+.center-box.active {
+  animation: smoothExpandY 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.center-box.closing {
+  animation: smoothCollapseY 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: none;
+}
+
+/* =========================================================
+ 🎨 ZONE 3 : INNER BACKGROUND
+-----------------------------------------------------------*/
+.inner-bg {
+  position: absolute;
+  inset: clamp(5px, 1.5%, 15px);
+  border-radius: clamp(15px, 2vw, 25px);
+  background: linear-gradient(to top, rgb(0, 0, 0), rgb(255, 0, 0));
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+
+/* =========================================================
+ 🚀 ZONE 5 : LOGO
+-----------------------------------------------------------*/
+.logo {
+  position: fixed;
+  left: 50%; 
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.3s ease, top 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  filter: drop-shadow(0 4px 8px rgba(255,0,0,0.3));
+  pointer-events: auto;
+}
+
+.logo.moved {
+  top: calc(50% - min(55vh, 500px) / 2 - 100px);
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.logo:hover { transform: translate(-50%, -50%) scale(1.3); }
+.logo:active { transform: translate(-50%, -50%) scale(1); }
+
+.logo img {
+  width: clamp(180px, 20vw, 320px);
+  border-radius: 50%;
+  clip-path: circle(45%);
+  transition: filter 0.3s ease;
+}
+
+.logo.disabled {
+  cursor: default;
+  pointer-events: none;
+}
+.logo.disabled:hover,
+.logo.disabled:active {
+  transform: translate(-50%, -50%) scale(1);
+  filter: grayscale(0.7) opacity(0.7);
+}
+
+/* =========================================================
+ 🧱 ZONE 6 : GLOBAL FOCUS & USER-SELECT FIX
+-----------------------------------------------------------*/
+*:not(input):not(textarea) {
+  caret-color: transparent !important;
+}
+body, h1, h2, h3, h4, h5, h6, p, span, div, button {
+  user-select: none !important;
+}
+*:focus, *:focus-visible, *:focus-within {
+  outline: none !important;
+}
+
+/* =========================================================
+ 🎞️ ZONE 7 : ANIMATIONS
+-----------------------------------------------------------*/
+@keyframes smoothExpandY {
+  0%   { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+  60%  { transform: translate(-50%, -50%) scaleY(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scaleY(1); }
+}
+@keyframes smoothCollapseY {
+  0%   { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+  50%  { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+}
+
+/* =========================================================
+ 📱 ZONE 8 : RESPONSIVE
+-----------------------------------------------------------*/
+@media (max-width: 768px) {
+  .center-box { width: 95vw; height: 90vh; }
+  .logo img { width: clamp(140px, 28vw, 260px); }
+}
