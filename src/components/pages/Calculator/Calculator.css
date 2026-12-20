@@ -1,0 +1,614 @@
+/* ========================================================= 
+   BASE STYLES - กล่องหลัก
+========================================================= */
+.calculator-panel-container {
+  position: absolute;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border-radius: clamp(15px, 3vw, 27px);
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  padding: clamp(12px, 2.5vw, 20px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25),
+    inset 0 0 25px rgba(255, 0, 0, 0.05);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ========================================================= 
+   SCROLL ZONE
+========================================================= */
+.calculator-scroll {
+  flex-grow: 1;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: clamp(8px, 2vw, 10px);
+  -webkit-overflow-scrolling: touch; /* สำหรับ iOS smooth scrolling */
+}
+
+.calculator-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.calculator-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #380000, #000000);
+  border-radius: 10px;
+}
+
+/* ========================================================= 
+   HEADER & TITLE
+========================================================= */
+.calculator-title {
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  font-weight: 700;
+  text-shadow: 2px 2px 4px #000;
+  margin-bottom: clamp(6px, 1.5vw, 8px);
+  text-align: center;
+  width: 100%;
+}
+
+.calculator-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ff0000, transparent);
+  margin-bottom: clamp(8px, 2vw, 12px);
+}
+
+/* ========================================================= 
+   BUTTONS
+========================================================= */
+.red-btn {
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px);
+  border-radius: 10px;
+  background: rgba(171, 0, 0, 0.2);
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  color: #fff;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  margin-top: clamp(8px, 2vw, 10px);
+  min-height: 44px; /* iOS recommended touch target */
+  touch-action: manipulation; /* ป้องกัน double-tap zoom */
+}
+
+.red-btn:hover {
+  background: rgba(255, 0, 0, 0.4);
+  transform: scale(1.05);
+}
+
+.red-btn:active {
+  transform: scale(0.95);
+}
+
+.red-btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+}
+
+.red-btn.small {
+  padding: clamp(6px, 1.5vw, 8px) clamp(10px, 2.5vw, 12px);
+  font-size: clamp(0.7rem, 1.8vw, 0.75rem);
+  min-height: 38px;
+}
+
+/* ========================================================= 
+   CARDS & LAYOUT
+========================================================= */
+.calculator-card-grid {
+  display: grid;
+  gap: clamp(12px, 3vw, 16px);
+  width: 100%;
+}
+
+.calculator-card {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 20px);
+  text-align: center;
+}
+
+/* ========================================================= 
+   TABLE STYLES
+========================================================= */
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 120px 80px;
+  gap: clamp(6px, 1.5vw, 8px);
+  align-items: center;
+  min-height: 44px; /* Touch target */
+}
+
+.table-header span {
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  font-weight: 700;
+  color: #ffcccc;
+}
+
+.table-row span {
+  text-align: center;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+}
+
+/* ========================================================= 
+   INPUTS & SELECTS
+========================================================= */
+.glass-input {
+  width: 100%;
+  padding: clamp(8px, 2vw, 10px);
+  border-radius: 8px;
+  border: 2px solid rgba(255, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  outline: none;
+  transition: 0.2s;
+  min-height: 44px; /* Touch target */
+  box-sizing: border-box;
+}
+
+.glass-input:focus {
+  border-color: #ff0000;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+/* ========================================================= 
+   CONTROL ROW
+========================================================= */
+.control-row {
+  display: flex;
+  gap: clamp(6px, 2vw, 8px);
+  align-items: center;
+  margin-bottom: clamp(8px, 2vw, 10px);
+  flex-wrap: wrap;
+}
+
+/* ========================================================= 
+   MESSAGES
+========================================================= */
+.calculator-msg {
+  width: 100%;
+  padding: clamp(10px, 2.5vw, 12px);
+  border-radius: 10px;
+  margin-top: clamp(10px, 2.5vw, 12px);
+  text-align: center;
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  border: 1px solid transparent;
+  word-wrap: break-word;
+}
+
+.calculator-msg.success {
+  background: rgba(0, 255, 0, 0.2);
+  border-color: #00ff00;
+}
+
+.calculator-msg.error {
+  background: rgba(255, 0, 0, 0.3);
+  border-color: #ff0000;
+}
+
+/* ========================================================= 
+   GPA PANEL STYLES
+========================================================= */
+.gpa-panel {
+  backdrop-filter: blur(14px);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent),
+              radial-gradient(circle at bottom right, rgba(255, 0, 102, 0.18), transparent),
+              rgba(0, 0, 0, 0.65);
+  border-radius: clamp(15px, 3vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gpa-header {
+  padding: clamp(12px, 2.5vw, 16px);
+}
+
+.gpa-subtitle {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  text-align: center;
+}
+
+/* ========================================================= 
+   GPA CHIPS
+========================================================= */
+.gpa-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 1.5vw, 8px);
+  justify-content: center;
+  margin-top: clamp(8px, 2vw, 12px);
+}
+
+.gpa-chip {
+  padding: clamp(5px, 1.5vw, 6px) clamp(8px, 2vw, 10px);
+  border-radius: 999px;
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+
+.gpa-chip-secondary {
+  background: rgba(15, 118, 110, 0.2);
+  border-color: rgba(45, 212, 191, 0.7);
+}
+
+.gpa-chip-highlight {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* ========================================================= 
+   TEXT STYLES
+========================================================= */
+.gpa-text-muted {
+  color: rgba(209, 213, 219, 0.8);
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  text-align: center;
+}
+
+.gpa-text-hint {
+  margin: 2px 0 0;
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  color: rgba(209, 213, 219, 0.7);
+}
+
+.glass-label {
+  display: block;
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  color: #ffcccc;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* ========================================================= 
+   SELECT COURSE
+========================================================= */
+.gpa-select-row {
+  align-items: flex-start;
+  margin-bottom: clamp(12px, 2.5vw, 16px);
+}
+
+.select-course {
+  min-width: 100%;
+  padding: clamp(8px, 2vw, 10px) clamp(10px, 2.5vw, 12px);
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: radial-gradient(circle at top, #111827, #020617);
+  color: #f9fafb;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.9);
+  appearance: none;
+  min-height: 44px;
+}
+
+.select-course::-ms-expand {
+  display: none;
+}
+
+.select-course option {
+  background: #020617;
+  color: #e5e7eb;
+  padding: 8px;
+}
+
+.select-course option[value=""] {
+  color: rgba(156, 163, 175, 0.9);
+}
+
+.select-course:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px #f97316, 0 0 12px rgba(249, 115, 22, 0.7);
+}
+
+.gpa-select-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.5vw, 8px);
+  width: 100%;
+  margin-top: clamp(8px, 2vw, 12px);
+}
+
+/* ========================================================= 
+   GPA TABLE
+========================================================= */
+.gpa-table-wrapper {
+  margin-top: clamp(12px, 2.5vw, 16px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gpa-table-header,
+.gpa-table-row {
+  display: grid;
+  grid-template-columns:
+    40px     /* NO. */
+    80px     /* ปี */
+    70px     /* เทอม */
+    90px     /* รหัสวิชา */
+    minmax(120px, 1fr)  /* ชื่อวิชา */
+    60px     /* หน่วยกิต */
+    70px     /* เกรด */
+    70px;    /* ปุ่ม */
+  gap: clamp(4px, 1vw, 8px);
+  align-items: center;
+  min-height: 44px;
+  padding: clamp(6px, 1.5vw, 8px) clamp(4px, 1vw, 6px);
+}
+
+.gpa-table-header {
+  font-size: clamp(0.65rem, 1.6vw, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.95);
+  z-index: 10;
+  border-radius: 8px;
+}
+
+.gpa-table-row {
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+  border-radius: 6px;
+}
+
+.gpa-table-row:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.gpa-table-row:nth-child(even) {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.gpa-table-row:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.gpa-col-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.gpa-col-right {
+  text-align: right;
+}
+
+.gpa-col-center {
+  text-align: center;
+}
+
+/* ========================================================= 
+   SUMMARY BAR
+========================================================= */
+.gpa-summary-bar {
+  margin-top: clamp(12px, 3vw, 16px);
+  padding: clamp(10px, 2.5vw, 12px);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vw, 12px);
+  color: #e5e7eb;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+}
+
+.gpa-summary-bar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gpa-summary-gpa {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding-top: clamp(8px, 2vw, 10px);
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.gpa-summary-gpa span {
+  font-size: clamp(0.75rem, 2vw, 0.85rem);
+  color: rgba(209, 213, 219, 0.8);
+}
+
+.gpa-summary-gpa strong {
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  color: #f97316;
+}
+
+/* ========================================================= 
+   BUTTON ROW
+========================================================= */
+.calculator-button-row {
+  display: flex;
+  gap: clamp(8px, 2vw, 10px);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: clamp(16px, 3vw, 20px);
+}
+
+.gpa-button-row {
+  margin-top: clamp(16px, 3vw, 20px);
+}
+
+/* ========================================================= 
+   RESPONSIVE - TABLET (768px and below)
+========================================================= */
+@media (max-width: 768px) {
+  .calculator-panel-container {
+    border-radius: 15px;
+    padding: 14px;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 35px 1fr 100px 70px;
+    gap: 4px;
+  }
+
+  .gpa-table-header,
+  .gpa-table-row {
+    grid-template-columns:
+      35px
+      70px
+      60px
+      80px
+      minmax(100px, 1fr)
+      50px
+      60px
+      60px;
+    gap: 4px;
+    font-size: 0.7rem;
+  }
+
+  .gpa-chip-row {
+    justify-content: center;
+  }
+
+  .gpa-summary-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .calculator-button-row {
+    justify-content: stretch;
+  }
+
+  .calculator-button-row .red-btn {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .gpa-select-buttons {
+    flex-direction: row;
+  }
+
+  .gpa-select-buttons .red-btn {
+    flex: 1;
+  }
+}
+
+/* ========================================================= 
+   RESPONSIVE - MOBILE (480px and below)
+========================================================= */
+@media (max-width: 480px) {
+  .calculator-panel-container {
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .calculator-title {
+    font-size: 1rem;
+  }
+
+  /* Phone layout of the GPA table is in src/theme.css */
+
+  .gpa-col-name {
+    white-space: normal;
+    word-wrap: break-word;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 30px 1fr 80px 60px;
+  }
+
+  .calculator-card-grid {
+    gap: 10px;
+  }
+
+  .calculator-button-row {
+    flex-direction: column;
+  }
+
+  .calculator-button-row .red-btn {
+    width: 100%;
+  }
+
+  .gpa-select-buttons {
+    flex-direction: column;
+  }
+
+  .gpa-chip-row {
+    gap: 6px;
+  }
+
+  .gpa-chip {
+    font-size: 0.65rem;
+    padding: 4px 8px;
+  }
+
+  .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-row > * {
+    width: 100%;
+  }
+}
+
+/* ========================================================= 
+   RESPONSIVE - VERY SMALL MOBILE (360px and below)
+========================================================= */
+@media (max-width: 360px) {
+  .calculator-panel-container {
+    padding: 8px;
+  }
+
+  .calculator-title {
+    font-size: 0.95rem;
+  }
+
+  .gpa-subtitle {
+    font-size: 0.7rem;
+  }
+
+  .red-btn {
+    font-size: 0.7rem;
+    padding: 8px 10px;
+    min-height: 40px;
+  }
+
+  .gpa-chip {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+
+  .glass-input,
+  .select-course {
+    font-size: 0.75rem;
+    padding: 8px;
+    min-height: 40px;
+  }
+
+  .gpa-table-row {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .gpa-summary-gpa strong {
+    font-size: 1.2rem;
+  }
+}

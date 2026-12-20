@@ -1,0 +1,215 @@
+.profile-panel-container {
+  position: relative; /* ✅ หรือใช้ fixed ก็ได้ */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* ✅ ดึงให้อยู่กลางแน่นอน */
+  
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border-radius: 15px;
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  padding: 0;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* ✅ ปรับเนื้อหาภายในขึ้นเล็กน้อย */
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25),
+    inset 0 0 25px rgba(255, 0, 0, 0.05);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.profile-avatar {
+  width: clamp(70px, 10vw, 50px);
+  height: clamp(70px, 10vw, 50px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ff0000;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6),
+    inset 0 0 10px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: clamp(1rem, 1.5vw, 1rem);
+  font-weight: 700;
+  text-shadow: 2px 2px 4px #000;
+  margin: 6px 0;
+  text-align: center;
+}
+
+.profile-divider {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #ff0000, transparent);
+  margin-bottom: clamp(8px, 0.5vh, 12px);
+  
+}
+
+.profile-scroll {
+  flex-grow: 1;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: clamp(10px, 2vw, 10px);
+}
+
+/* Scrollbar */
+.profile-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.profile-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #380000, #000000);
+  border-radius: 10px;
+}
+
+.profile-edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.profile-button-row {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.profile-msg {
+  width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+}
+.profile-msg.success {
+  background: rgba(0, 255, 0, 0.2);
+  border-color: #00ff00;
+}
+.profile-msg.error {
+  background: rgba(255, 0, 0, 0.3);
+  border-color: #ff0000;
+}
+
+.profile-footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: clamp(8px, 1.5vh, 12px);
+  border-top: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/* =========================================================
+ 🔹 SUB COMPONENT STYLES
+-----------------------------------------------------------*/
+
+.info-row {
+  margin-bottom: 10px;
+}
+.info-label {
+  font-size: 0.7rem;
+  color: #ffcccc;
+  font-weight: 600;
+  margin-bottom: 3px;
+  text-shadow: 1px 1px 2px #000;
+}
+.info-value {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  word-break: break-word;
+}
+
+.glass-label {
+  font-size: 0.75rem;
+  color: #ffcccc;
+  font-weight: 600;
+  display: block;
+  margin-top: 6px;
+}
+
+.glass-input,
+.glass-textarea,
+.glass-select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+  resize: vertical;
+}
+.upload-section {
+  position: relative;
+  z-index: 10; /* ✅ ดึงปุ่มมาอยู่ด้านหน้า avatar */
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.upload-btn {
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(171, 0, 0, 0.2);
+  border: 1px solid rgba(255, 0, 0, 0.4);
+  color: #fff;
+  font-size: 0.8rem;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.upload-btn:hover {
+  background: rgba(255, 0, 0, 0.4);
+  transform: scale(1.05);
+}
+.upload-btn:active {
+  background: rgba(255, 0, 0, 0.4);
+  transform: scale(0.95);
+}
+
+/* =========================================================
+ 🎞️ Profile Animation (smooth expand / collapse)
+-----------------------------------------------------------*/
+
+.profile-panel-container.active {
+  animation: smoothExpandY 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.profile-panel-container.closing {
+  animation: smoothCollapseY 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: none;
+}
+
+
+@keyframes smoothExpandY {
+  0%   { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+  60%  { transform: translate(-50%, -50%) scaleY(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scaleY(1); }
+}
+@keyframes smoothCollapseY {
+  0%   { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+  50%  { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+}

@@ -1,0 +1,478 @@
+/* =========================================================
+   FILES CONTAINER - TRANSCRIPT VIEW (Mobile Optimized)
+========================================================= */
+
+.files-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(40, 0, 0, 0.7));
+  border-radius: clamp(15px, 3vw, 25px);
+  border: 2px solid rgba(255, 0, 0, 0.25);
+  padding: clamp(12px, 2.5vw, 24px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.5vw, 16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER SECTION
+========================================================= */
+
+.files-title {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(to right, #ff0000, #ff6666);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  padding-bottom: clamp(6px, 1.5vw, 8px);
+}
+
+.files-sub {
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  color: #ffcccc;
+  text-align: center;
+  margin: 0 0 clamp(8px, 2vw, 12px) 0;
+  padding-bottom: clamp(8px, 2vw, 12px);
+  border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+  font-weight: 600;
+  word-wrap: break-word;
+}
+
+/* =========================================================
+   SCROLLABLE CONTENT AREA
+========================================================= */
+
+.files-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: clamp(4px, 1vw, 6px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.5vw, 16px);
+  -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+}
+
+.files-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.files-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ff0000, #8b0000);
+  border-radius: 10px;
+}
+
+.files-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   TERM BOX
+========================================================= */
+
+.term-box {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 0, 0, 0.25);
+  border-radius: clamp(10px, 2vw, 12px);
+  padding: clamp(14px, 3vw, 20px);
+  transition: all 0.2s ease;
+}
+
+.term-box:hover {
+  background: rgba(255, 0, 0, 0.08);
+  border-color: rgba(255, 0, 0, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 0, 0, 0.2);
+}
+
+.term-box h3 {
+  margin: 0 0 clamp(12px, 2.5vw, 16px) 0;
+  color: #ff6666;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5vw, 8px);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   TERM TABLE
+========================================================= */
+
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: clamp(12px, 2.5vw, 16px);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.term-table thead {
+  background: rgba(255, 0, 0, 0.15);
+}
+
+.term-table th {
+  padding: clamp(10px, 2vw, 12px) clamp(12px, 2.5vw, 16px);
+  text-align: left;
+  font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+  font-weight: 700;
+  color: #ffcccc;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid rgba(255, 0, 0, 0.3);
+}
+
+.term-table td {
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 2.5vw, 16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  word-wrap: break-word;
+}
+
+.term-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.term-table tbody tr:hover {
+  background: rgba(255, 0, 0, 0.05);
+}
+
+.term-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Grade cell styling */
+.term-table td:last-child {
+  font-weight: 700;
+  color: #ff6666;
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+  text-align: center;
+}
+
+/* =========================================================
+   TERM SUMMARY
+========================================================= */
+
+.term-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.5vw, 8px);
+  padding: clamp(10px, 2vw, 12px);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(139, 0, 0, 0.15));
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  margin-top: clamp(6px, 1.5vw, 8px);
+}
+
+.term-summary strong {
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+/* =========================================================
+   MESSAGES & STATES
+========================================================= */
+
+.files-msg {
+  padding: clamp(12px, 2.5vw, 16px);
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 8px;
+  color: #ff8080;
+  text-align: center;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  word-wrap: break-word;
+}
+
+.text-muted {
+  color: #ffcccc;
+  text-align: center;
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  padding: clamp(20px, 4vw, 24px);
+  opacity: 0.7;
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.red-btn {
+  width: 100%;
+  padding: clamp(10px, 2.5vw, 12px) clamp(20px, 4vw, 24px);
+  background: linear-gradient(135deg, #cc0000, #990000);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+  margin-top: clamp(6px, 1.5vw, 8px);
+  min-height: 44px; /* iOS touch target */
+  touch-action: manipulation;
+}
+
+.red-btn:hover {
+  background: linear-gradient(135deg, #dd0000, #aa0000);
+  box-shadow: 0 6px 20px rgba(204, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.red-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(204, 0, 0, 0.3);
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET (768px and below)
+========================================================= */
+
+@media (max-width: 768px) {
+  .files-container {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .term-box {
+    padding: 14px;
+  }
+
+  .term-table th,
+  .term-table td {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .term-summary strong {
+    font-size: 0.95rem;
+  }
+
+  /* Make table scrollable horizontally on tablet */
+  .term-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .term-table thead,
+  .term-table tbody,
+  .term-table tr {
+    display: table;
+    width: 100%;
+    table-layout: auto;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE (480px and below)
+========================================================= */
+
+@media (max-width: 480px) {
+  .files-container {
+    padding: 10px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .files-title {
+    font-size: 1.2rem;
+  }
+
+  .term-box {
+    padding: 12px;
+  }
+
+  .term-box h3 {
+    font-size: 0.95rem;
+  }
+
+  /* Stack table on mobile - Card style */
+  .term-table {
+    font-size: 0.75rem;
+  }
+
+  .term-table thead {
+    display: none; /* Hide table header on mobile */
+  }
+
+  .term-table,
+  .term-table tbody,
+  .term-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .term-table tr {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .term-table tr:hover {
+    background: rgba(255, 0, 0, 0.08);
+  }
+
+  .term-table td {
+    border: none;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left !important;
+  }
+
+  .term-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #ffcccc;
+    font-size: 0.7rem;
+    margin-right: 8px;
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  /* Labels for mobile card view */
+  .term-table td:nth-child(1)::before { content: "รหัสวิชา:"; }
+  .term-table td:nth-child(2)::before { content: "ชื่อวิชา:"; }
+  .term-table td:nth-child(3)::before { content: "หน่วยกิต:"; }
+  .term-table td:nth-child(4)::before { content: "เกรด:"; }
+
+  .term-table td:last-child {
+    font-weight: 700;
+    color: #ff6666;
+    font-size: 1rem;
+    justify-content: space-between;
+  }
+
+  .term-summary {
+    padding: 10px;
+    margin-top: 8px;
+  }
+
+  .term-summary strong {
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - VERY SMALL MOBILE (360px and below)
+========================================================= */
+
+@media (max-width: 360px) {
+  .files-container {
+    padding: 8px;
+  }
+
+  .files-title {
+    font-size: 1.1rem;
+  }
+
+  .files-sub {
+    font-size: 0.75rem;
+  }
+
+  .term-box {
+    padding: 10px;
+  }
+
+  .term-box h3 {
+    font-size: 0.9rem;
+  }
+
+  .term-table tr {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .term-table td {
+    font-size: 0.7rem;
+    padding: 4px 0;
+  }
+
+  .term-table td::before {
+    font-size: 0.65rem;
+    min-width: 70px;
+  }
+
+  .term-summary {
+    padding: 8px;
+  }
+
+  .term-summary strong {
+    font-size: 0.9rem;
+  }
+
+  .red-btn {
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    min-height: 40px;
+  }
+}
+
+/* =========================================================
+   LANDSCAPE ORIENTATION (Small screens in landscape)
+========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .files-container {
+    padding: 8px;
+  }
+
+  .files-title {
+    font-size: 1rem;
+    padding-bottom: 4px;
+  }
+
+  .files-sub {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+  }
+
+  .term-box {
+    padding: 10px;
+  }
+
+  .term-box h3 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .term-table th,
+  .term-table td {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+  }
+
+  .term-summary {
+    padding: 6px;
+  }
+
+  .red-btn {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+}
