@@ -7,7 +7,7 @@ Sign in with the sample account `demo` / `demo1234` (the login page has a button
 
 ![TedE GPAX overview with the term-by-term chart](docs/screenshots/gpax.jpg)
 
-This repository is a demo version of a team course project (Oct 14 to Dec 9, 2025). The original app, its Firebase backend and the team's history are in [BEMO-Panu/CPE204](https://github.com/BEMO-Panu/CPE204), and the original site is at [tede-c7e37.web.app](https://tede-c7e37.web.app). This version runs entirely in the browser on sample data, so anyone can try every screen without an account and no real student data is involved.
+This repository is a demo version of a course project built by a team of two (Oct 14 to Dec 9, 2025); my part was the front end. The original app, its Firebase backend and the team's history are in [BEMO-Panu/CPE204](https://github.com/BEMO-Panu/CPE204), and the original site is at [tede-c7e37.web.app](https://tede-c7e37.web.app). This version runs entirely in the browser on sample data, so anyone can try every screen without an account and no real student data is involved.
 
 ## What it does
 
@@ -68,4 +68,6 @@ npm run build    # static site in dist/
 
 ## Team and credits
 
-Built as a team course project. My part: designed and built the front end in React, wrote the weighted-grade and ranking calculations, and connected the front end to the Firebase backend. This demo version, with the in-browser store, the fixes above and the shared theme, is by me.
+A course project by a team of two. My part was the front end: I designed and built the React screens, wrote the weighted-grade and ranking calculations they show, and connected them to the Firebase backend. The original code of both of us is in [BEMO-Panu/CPE204](https://github.com/BEMO-Panu/CPE204).
+
+This demo version (the in-browser store, the fixes listed above and the shared theme) is my own work.
