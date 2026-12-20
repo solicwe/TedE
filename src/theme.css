@@ -521,6 +521,13 @@ textarea {
   background: #1a0000;
 }
 
+/* Calculator choice: GPA and GPAX side by side on wider screens, so Back shows without scrolling */
+@media (min-width: 769px) {
+  .inner-bg .calculator-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* --- Phones --- */
 @media (max-width: 768px) {
   :root {
