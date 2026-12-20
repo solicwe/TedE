@@ -68,6 +68,6 @@ npm run build    # static site in dist/
 
 ## Team and credits
 
-A course project by a team of two. My part was the front end: I designed and built the React screens, wrote the weighted-grade and ranking calculations they show, and connected them to the Firebase backend. The original code of both of us is in [BEMO-Panu/CPE204](https://github.com/BEMO-Panu/CPE204).
+A course project by a team of two. My part was the front end: I designed and built the React screens and connected them to the Firebase backend. The original code of both of us is in [BEMO-Panu/CPE204](https://github.com/BEMO-Panu/CPE204).
 
 This demo version (the in-browser store, the fixes listed above and the shared theme) is my own work.
