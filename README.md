@@ -52,6 +52,7 @@ src/
 - Added the GPA line chart to the GPAX screen.
 - The box opens by itself; before, a first-time visitor saw only the logo and had to guess to click it.
 - One shared theme for titles, buttons, fields, messages and tables, which had drifted apart between screens; phone layouts fixed.
+- Sign-in and sign-up screens in Thai, like the rest of the app, on the same dark panel.
 - The dashboard uses the same frame, cards and buttons as the other screens; on phones the Files button was cut off and could not be reached.
 - Profile editing uses separate first and last name fields instead of guessing them from one line.
 - Runs on any system: the entry file name and the committed `node_modules` only worked on Windows.

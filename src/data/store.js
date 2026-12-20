@@ -71,10 +71,10 @@ function profileOf(data, studentId) {
 export async function login(username, password) {
   const data = read();
   const name = String(username || "").trim();
-  if (!name || !password) throw new DemoError("กรอก Username และ Password");
+  if (!name || !password) throw new DemoError("กรอกชื่อผู้ใช้และรหัสผ่าน");
   const user = data.users.find((u) => u.username.toLowerCase() === name.toLowerCase());
-  if (!user) throw new DemoError("ไม่พบ Username นี้");
-  if (!bcrypt.compareSync(password, user.passwordHash || "")) throw new DemoError("Password ไม่ถูกต้อง");
+  if (!user) throw new DemoError("ไม่พบชื่อผู้ใช้นี้");
+  if (!bcrypt.compareSync(password, user.passwordHash || "")) throw new DemoError("รหัสผ่านไม่ถูกต้อง");
   return profileOf(data, user.studentId);
 }
 
@@ -87,7 +87,7 @@ export async function signUp(form) {
   const data = read();
   const f = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]));
   const need = [
-    ["username", "Username"], ["password", "รหัสผ่าน"], ["studentId", "รหัสนักศึกษา"], ["prenameId", "คำนำหน้า"],
+    ["username", "ชื่อผู้ใช้"], ["password", "รหัสผ่าน"], ["studentId", "รหัสนักศึกษา"], ["prenameId", "คำนำหน้า"],
     ["firstName", "ชื่อ"], ["lastName", "นามสกุล"], ["universityId", "มหาวิทยาลัย"], ["facultyId", "คณะ"],
     ["deptId", "สาขา"], ["email", "อีเมล"],
   ];
@@ -99,7 +99,7 @@ export async function signUp(form) {
   if (!/^\S+@\S+\.\S+$/.test(f.email)) throw new DemoError("รูปแบบอีเมลไม่ถูกต้อง");
   if (f.entryYear && !/^25\d\d$/.test(f.entryYear)) throw new DemoError("ปีที่เข้าต้องเป็นปี พ.ศ. 4 หลัก เช่น 2567");
   if (byId(DEPARTMENTS, f.deptId).facultyId !== f.facultyId) throw new DemoError("สาขาไม่อยู่ในคณะที่เลือก");
-  if (data.users.some((u) => u.username.toLowerCase() === f.username.toLowerCase())) throw new DemoError("Username นี้มีอยู่แล้ว");
+  if (data.users.some((u) => u.username.toLowerCase() === f.username.toLowerCase())) throw new DemoError("ชื่อผู้ใช้นี้มีอยู่แล้ว");
   if (data.students.some((s) => s.id === f.studentId)) throw new DemoError("รหัสนักศึกษานี้ถูกใช้แล้ว");
 
   data.users.push({ username: f.username, passwordHash: bcrypt.hashSync(form.password, HASH_ROUNDS), studentId: f.studentId });

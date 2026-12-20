@@ -36,7 +36,7 @@ export default function LoginForm({ onLogin, onSignUpLink }) {
   return (
     <div className="scroll-wrap">
       <form className="form-wrap" onSubmit={submit}>
-        <h2>Login</h2>
+        <h2>เข้าสู่ระบบ</h2>
 
         <div className="demo-note">
           <p>
@@ -50,20 +50,20 @@ export default function LoginForm({ onLogin, onSignUpLink }) {
           </button>
         </div>
 
-        <label htmlFor="login-user">Username</label>
+        <label htmlFor="login-user">ชื่อผู้ใช้</label>
         <input id="login-user" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
 
-        <label htmlFor="login-pass">Password</label>
+        <label htmlFor="login-pass">รหัสผ่าน</label>
         <input id="login-pass" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
 
         {msg && <p className="form-msg" role="alert">{msg}</p>}
 
         <button className="primary-btn" type="submit" disabled={busy}>
-          {busy ? "กำลังเข้าสู่ระบบ..." : "Login"}
+          {busy ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
         </button>
 
         <button type="button" className="link" onClick={onSignUpLink}>
-          Create Account
+          สมัครสมาชิก
         </button>
         <button type="button" className="link small" onClick={reset}>
           ล้างข้อมูลเดโม

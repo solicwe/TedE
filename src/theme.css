@@ -454,6 +454,23 @@ textarea {
   margin-top: 10px;
 }
 
+/* --- Sign-in and sign-up: the same dark panel as the other screens, fits without scrolling on a laptop --- */
+.inner-bg .scroll-wrap {
+  padding: 12px 16px;
+}
+.inner-bg .form-wrap {
+  margin: auto 0;
+  gap: 8px;
+  padding: 22px 28px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25);
+}
+.inner-bg .form-wrap h2 {
+  margin-bottom: 8px;
+}
+
 /* --- Phones --- */
 @media (max-width: 768px) {
   :root {

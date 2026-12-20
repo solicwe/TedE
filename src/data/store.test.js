@@ -23,8 +23,8 @@ describe("login", () => {
     expect(u.DeptName_TH).toBe("วิศวกรรมคอมพิวเตอร์");
   });
   it("rejects a wrong password and an unknown user", async () => {
-    await expect(store.login("demo", "nope")).rejects.toThrow("Password ไม่ถูกต้อง");
-    await expect(store.login("ghost", "x")).rejects.toThrow("ไม่พบ Username");
+    await expect(store.login("demo", "nope")).rejects.toThrow("รหัสผ่านไม่ถูกต้อง");
+    await expect(store.login("ghost", "x")).rejects.toThrow("ไม่พบชื่อผู้ใช้");
   });
 });
 
@@ -37,7 +37,7 @@ describe("signUp", () => {
   });
   it("refuses duplicates and bad input", async () => {
     await store.signUp(newStudent);
-    await expect(store.signUp({ ...newStudent, studentId: "66010100" })).rejects.toThrow("Username นี้มีอยู่แล้ว");
+    await expect(store.signUp({ ...newStudent, studentId: "66010100" })).rejects.toThrow("ชื่อผู้ใช้นี้มีอยู่แล้ว");
     await expect(store.signUp({ ...newStudent, username: "x2" })).rejects.toThrow("รหัสนักศึกษานี้ถูกใช้แล้ว");
     await expect(store.signUp({ ...newStudent, username: "x3", confirm: "other" })).rejects.toThrow("ไม่ตรงกัน");
     await expect(store.signUp({ ...newStudent, username: "x4", deptId: "CS" })).rejects.toThrow("สาขาไม่อยู่ในคณะ");
