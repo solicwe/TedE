@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
-import GlassButton from "../../common/GlassButton/GlassButton.jsx";
 import { updateProfile } from "../../../data/store.js";
-import "./ProfileSidebar.css";
-import LogoTedE from "../../../assets/Icons/tedeLogo.png";
 import ProfileIcon from "../../../assets/Icons/Profile.png";
 
 const STATUSES = ["กำลังศึกษา", "สำเร็จการศึกษา", "พ้นสภาพ"];
@@ -14,7 +11,7 @@ const ProfileSidebar = ({ user, onUpdate }) => {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (user) {
+    if (user && isEditing) {
       setDraft({
         first: user.FirstName_TH || "",
         last: user.LastName_TH || "",
@@ -37,7 +34,7 @@ const ProfileSidebar = ({ user, onUpdate }) => {
       const updated = await updateProfile(user.Student_ID, draft);
       onUpdate?.(updated);
       setMsg({ text: "บันทึกโปรไฟล์แล้ว", ok: true });
-      setTimeout(() => setIsEditing(false), 500);
+      setIsEditing(false);
     } catch (err) {
       setMsg({ text: err.message || "บันทึกไม่สำเร็จ", ok: false });
     } finally {
@@ -54,63 +51,57 @@ const ProfileSidebar = ({ user, onUpdate }) => {
   ];
 
   return (
-    <div className="profile-panel-container active">
-      <div className="profile-avatar">
+    <section className="calculator-card dash-profile" aria-label="โปรไฟล์">
+      <div className="dash-profile-head">
         <img src={ProfileIcon} alt="" />
+        <h3>{user?.DisplayName || "Guest"}</h3>
       </div>
 
-      <h3 className="profile-name">{user?.DisplayName || "Guest"}</h3>
-      <div className="profile-divider" />
-
-      <div className="profile-scroll">
-        {!isEditing ? (
-          <>
-            <InfoRow label="ชื่อ" value={user?.DisplayName} />
+      {!isEditing ? (
+        <>
+          <dl className="dash-info">
             {rows.map(([l, v]) => <InfoRow key={l} label={l} value={v} />)}
             <InfoRow label="อีเมล" value={user?.Email} />
             <InfoRow label="สถานะ" value={user?.Status_Student} />
+          </dl>
+          {msg.text && <div className={`profile-msg ${msg.ok ? "success" : "error"}`} role="status">{msg.text}</div>}
+          <button type="button" className="ghost-btn" onClick={startEdit}>แก้ไขโปรไฟล์</button>
+        </>
+      ) : (
+        <div className="dash-edit">
+          <Field label="ชื่อ" value={draft.first} onChange={set("first")} />
+          <Field label="นามสกุล" value={draft.last} onChange={set("last")} />
+          <Field label="อีเมล" type="email" value={draft.email} onChange={set("email")} />
+          <label>
+            สถานะ
+            <select value={draft.status} onChange={(e) => set("status")(e.target.value)}>
+              {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
 
-            <div className="profile-footer">
-              <GlassButton imageSrc={ProfileIcon} text="Edit Profile" onClick={startEdit} className="wide" />
-            </div>
-          </>
-        ) : (
-          <div className="profile-edit-section">
-            <Field label="ชื่อ" value={draft.first} onChange={set("first")} />
-            <Field label="นามสกุล" value={draft.last} onChange={set("last")} />
-            {rows.map(([l, v]) => <InfoRow key={l} label={l} value={v} />)}
-            <Field label="อีเมล" type="email" value={draft.email} onChange={set("email")} />
-            <label className="glass-label">
-              สถานะ
-              <select value={draft.status} onChange={(e) => set("status")(e.target.value)} className="glass-select">
-                {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </label>
+          {msg.text && <div className={`profile-msg ${msg.ok ? "success" : "error"}`} role="status">{msg.text}</div>}
 
-            {msg.text && <div className={`profile-msg ${msg.ok ? "success" : "error"}`} role="status">{msg.text}</div>}
-
-            <div className="profile-button-row">
-              <GlassButton imageSrc={ProfileIcon} text={saving ? "Saving..." : "Save"} onClick={handleSave} className="wide" />
-              <GlassButton imageSrc={LogoTedE} text="Cancel" onClick={() => setIsEditing(false)} className="wide" />
-            </div>
+          <div className="dash-edit-buttons">
+            <button type="button" className="red-btn" onClick={handleSave} disabled={saving}>{saving ? "กำลังบันทึก..." : "บันทึก"}</button>
+            <button type="button" className="red-btn ghost" onClick={() => setIsEditing(false)}>ยกเลิก</button>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </section>
   );
 };
 
 const InfoRow = ({ label, value }) => (
-  <div className="info-row">
-    <div className="info-label">{label}</div>
-    <div className="info-value">{value || "-"}</div>
-  </div>
+  <>
+    <dt>{label}</dt>
+    <dd>{value || "-"}</dd>
+  </>
 );
 
 const Field = ({ label, value, onChange, type = "text" }) => (
-  <label className="glass-label">
+  <label>
     {label}
-    <input type={type} value={value} onChange={(e) => onChange(e.target.value)} className="glass-input" />
+    <input type={type} value={value} onChange={(e) => onChange(e.target.value)} />
   </label>
 );
 

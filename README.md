@@ -14,7 +14,7 @@ This repository is a demo version of a team course project (Oct 14 to Dec 9, 202
 | Screen | What you can do |
 |---|---|
 | Login and sign-up | Sign in, or create an account; faculty and department lists are linked, so only the departments of the chosen faculty appear. |
-| Dashboard | Your profile; edit your name, email and status. |
+| Dashboard | Your profile and the three tools; edit your name, email and status. |
 | GPA Calculator | Pick courses, set the year, term and grade for each; the GPA updates as you go. Save to add the grades to your record. |
 | GPAX Overview | GPA for each term in a table and a line chart, your GPAX, and whether the latest term went up or down. |
 | Leaderboard | Rank by GPAX, filtered by faculty, department and entry year. Other students appear without a name or student ID. |
@@ -52,6 +52,7 @@ src/
 - Added the GPA line chart to the GPAX screen.
 - The box opens by itself; before, a first-time visitor saw only the logo and had to guess to click it.
 - One shared theme for titles, buttons, fields, messages and tables, which had drifted apart between screens; phone layouts fixed.
+- The dashboard uses the same frame, cards and buttons as the other screens; on phones the Files button was cut off and could not be reached.
 - Profile editing uses separate first and last name fields instead of guessing them from one line.
 - Runs on any system: the entry file name and the committed `node_modules` only worked on Windows.
 

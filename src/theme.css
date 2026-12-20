@@ -346,6 +346,114 @@ textarea {
   color: #fff;
 }
 
+/* --- Dashboard: profile card and menu cards --- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.dash-profile {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.dash-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dash-profile-head img {
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: rgba(0, 0, 0, 0.5);
+}
+.dash-profile-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dash-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.dash-info dt {
+  color: var(--muted);
+}
+.dash-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dash-profile .ghost-btn {
+  justify-self: start;
+}
+.dash-edit {
+  display: grid;
+  gap: 10px;
+}
+.dash-edit label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dash-edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+.dash-edit-buttons .red-btn {
+  flex: 1;
+}
+.dash-menu {
+  display: grid;
+  gap: 12px;
+}
+.inner-bg .dash-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.dash-item img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.dash-item strong {
+  display: block;
+  font-size: 1rem;
+}
+.dash-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+.inner-bg .dash-item:hover {
+  border-color: rgba(255, 92, 92, 0.8);
+  background: rgba(60, 0, 0, 0.6);
+}
+.inner-bg .dash-item:active {
+  transform: scale(0.98);
+}
+.calculator-panel-container > .gpa-subtitle {
+  margin: 0 0 12px;
+}
+.inner-bg .calculator-panel-container > .red-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
 /* --- Phones --- */
 @media (max-width: 768px) {
   :root {
@@ -367,6 +475,12 @@ textarea {
   }
   .gpa-select-row {
     grid-template-columns: 1fr;
+  }
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-menu {
+    order: -1;
   }
   .gpa-select-buttons .red-btn {
     flex: 1;
