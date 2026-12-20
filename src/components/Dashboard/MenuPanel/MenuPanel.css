@@ -1,0 +1,102 @@
+.menu-panel-container {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border-radius: 15px;
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  padding: clamp(10px, 2vw, 20px);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25),
+    inset 0 0 25px rgba(255, 0, 0, 0.05);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Divider */
+.menu-panel-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ff0000, transparent);
+  margin-bottom: clamp(8px, 1.5vh, 12px);
+}
+
+/* Scroll Zone */
+.menu-panel-scroll {
+  flex-grow: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 16px;
+  justify-items: center;
+  align-items: center;
+  align-content: start;
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: all 0.3s ease;
+}
+
+/* Scrollbar */
+.menu-panel-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.menu-panel-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #380000, #000000);
+  border-radius: 10px;
+}
+.menu-panel-footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: clamp(8px, 1.5vh, 12px);
+  border-top: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  /* Three tiles in one row, so Files is not hidden below the fold on a phone */
+  .menu-panel-scroll {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 6px;
+  }
+  .menu-panel-scroll .glass-button {
+    width: 100%;
+  }
+  .menu-panel-scroll .glass-text {
+    font-size: 0.62rem;
+  }
+}
+
+/* =========================================================
+  MenuPanel Animation
+-----------------------------------------------------------*/
+
+.menu-panel-container.active {
+  animation: smoothExpandY 0.55s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.menu-panel-container.closing {
+  animation: smoothCollapseY 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+  pointer-events: none;
+}
+
+
+@keyframes smoothExpandY {
+  0%   { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+  60%  { transform: translate(-50%, -50%) scaleY(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scaleY(1); }
+}
+@keyframes smoothCollapseY {
+  0%   { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+  50%  { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+}
+

@@ -14,6 +14,8 @@ import Files from "./components/pages/Files/Files.jsx";
 
 const ANIM_MS = 300;
 const SESSION_KEY = "tede-demo-session";
+// Screens shown inside the same framed box as the home screen.
+const FRAMED = ["calculator", "leaderboard", "files"];
 
 // Keeps the signed-in user for this browser tab, so a page refresh does not sign out.
 function savedUser() {
@@ -91,7 +93,9 @@ export default function App() {
       <GridBackground />
       <Logo isOpen={boxOpen} onToggleBox={() => setBoxOpen((p) => !p)} />
       <div className={`center-box ${boxOpen ? "active" : "closing"}`}>
-        <div className="inner-bg">{renderView()}</div>
+        <div className="inner-bg">
+          {user && FRAMED.includes(view) ? <div className="page-frame">{renderView()}</div> : renderView()}
+        </div>
       </div>
     </>
   );

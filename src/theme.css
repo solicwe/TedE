@@ -346,114 +346,6 @@ textarea {
   color: #fff;
 }
 
-/* --- Dashboard: profile card and menu cards --- */
-.dash-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-.dash-profile {
-  display: grid;
-  gap: 12px;
-  text-align: left;
-}
-.dash-profile-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.dash-profile-head img {
-  width: 48px;
-  height: 48px;
-  padding: 8px;
-  border-radius: 50%;
-  border: 2px solid var(--red);
-  background: rgba(0, 0, 0, 0.5);
-}
-.dash-profile-head h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-.dash-info {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 8px 14px;
-  margin: 0;
-  font-size: 0.9rem;
-}
-.dash-info dt {
-  color: var(--muted);
-}
-.dash-info dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.dash-profile .ghost-btn {
-  justify-self: start;
-}
-.dash-edit {
-  display: grid;
-  gap: 10px;
-}
-.dash-edit label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.dash-edit-buttons {
-  display: flex;
-  gap: 8px;
-}
-.dash-edit-buttons .red-btn {
-  flex: 1;
-}
-.dash-menu {
-  display: grid;
-  gap: 12px;
-}
-.inner-bg .dash-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  color: #fff;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-}
-.dash-item img {
-  width: 40px;
-  height: 40px;
-  flex: none;
-}
-.dash-item strong {
-  display: block;
-  font-size: 1rem;
-}
-.dash-item small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.82rem;
-  margin-top: 2px;
-}
-.inner-bg .dash-item:hover {
-  border-color: rgba(255, 92, 92, 0.8);
-  background: rgba(60, 0, 0, 0.6);
-}
-.inner-bg .dash-item:active {
-  transform: scale(0.98);
-}
-.calculator-panel-container > .gpa-subtitle {
-  margin: 0 0 12px;
-}
-.inner-bg .calculator-panel-container > .red-btn {
-  width: 100%;
-  margin-top: 10px;
-}
-
 /* --- Sign-in and sign-up: the same dark panel as the other screens, fits without scrolling on a laptop --- */
 .inner-bg .scroll-wrap {
   padding: 12px 16px;
@@ -469,6 +361,164 @@ textarea {
 }
 .inner-bg .form-wrap h2 {
   margin-bottom: 8px;
+}
+
+/* --- The home screen is the model: every other screen takes its frame, glass buttons, fields and boxes --- */
+
+/* Calculator, Leaderboard and Files sit in the same red-edged box as the two home-screen boxes */
+.inner-bg > .page-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: clamp(16px, 2vw, 28px);
+  padding: clamp(10px, 2vw, 20px);
+  background: linear-gradient(to bottom, #000000b0, #50000080);
+  border: 2px solid rgba(255, 0, 0, 0.5);
+  border-radius: 20px;
+  box-shadow: inset 0 0 25px rgba(255, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+.inner-bg .page-frame > * {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+/* Sign-in and sign-up card: the same box */
+.inner-bg .form-wrap {
+  background: linear-gradient(to bottom, #000000b0, #50000080);
+  border: 2px solid rgba(255, 0, 0, 0.5);
+  border-radius: 20px;
+  box-shadow: inset 0 0 25px rgba(255, 0, 0, 0.15);
+}
+
+/* Buttons: the home screen's glass button, red at the top fading to black, with a red-to-black edge */
+.inner-bg .red-btn,
+.inner-bg .primary-btn,
+.inner-bg .btn-reset {
+  border: 2px solid transparent;
+  background: linear-gradient(to top, #000000, #ff0000) padding-box,
+    linear-gradient(to top, #ff0000, #000000) border-box;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 2px #000;
+  box-shadow: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.inner-bg .red-btn:hover:not(:disabled),
+.inner-bg .primary-btn:hover:not(:disabled),
+.inner-bg .btn-reset:hover {
+  filter: none;
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+.inner-bg .red-btn:active:not(:disabled),
+.inner-bg .primary-btn:active:not(:disabled),
+.inner-bg .btn-reset:active {
+  transform: scale(0.96);
+}
+/* Second-choice buttons: dark inside, same red edge */
+.inner-bg .red-btn.ghost,
+.inner-bg .ghost-btn {
+  border: 2px solid transparent;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)) padding-box,
+    linear-gradient(to top, #ff0000, #000000) border-box;
+  color: #fff;
+}
+.inner-bg .red-btn.ghost:hover:not(:disabled),
+.inner-bg .ghost-btn:hover {
+  background: linear-gradient(rgba(60, 0, 0, 0.8), rgba(60, 0, 0, 0.8)) padding-box,
+    linear-gradient(to top, #ff0000, #000000) border-box;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+/* Fields: the home screen's profile fields, dark with a red edge */
+.inner-bg input:not([type="checkbox"]):not([type="radio"]),
+.inner-bg select {
+  border: 2px solid rgba(255, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.inner-bg input:focus,
+.inner-bg select:focus {
+  border-color: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+.inner-bg .glass-label,
+.inner-bg .filter-label,
+.inner-bg .form-wrap label {
+  color: #ffcccc;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* Boxes inside a screen: the home screen's info boxes */
+.inner-bg .calculator-card,
+.inner-bg .leaderboard-filters,
+.inner-bg .term-box,
+.inner-bg .term-chart {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 12px;
+}
+
+/* Titles: white with the home screen's dark shadow */
+.inner-bg .calculator-title,
+.inner-bg .leaderboard-title,
+.inner-bg .files-title,
+.inner-bg .form-wrap h2 {
+  text-shadow: 2px 2px 4px #000;
+}
+
+/* GPA and GPAX screens: drop the old blue-grey and orange, use the home screen's black and red */
+.inner-bg .gpa-panel {
+  backdrop-filter: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(60, 0, 0, 0.6));
+  border: 2px solid rgba(255, 0, 0, 0.3);
+}
+.inner-bg .gpa-chip {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #fff;
+}
+.inner-bg .gpa-chip-highlight {
+  border: 1px solid transparent;
+  background: linear-gradient(to top, #000000, #ff0000) padding-box,
+    linear-gradient(to top, #ff0000, #000000) border-box;
+  font-weight: 600;
+}
+.inner-bg .gpa-table-header {
+  background: rgba(60, 0, 0, 0.95);
+  color: #ffcccc;
+}
+.inner-bg .gpa-table-row:nth-child(odd) {
+  background: rgba(0, 0, 0, 0.5);
+}
+.inner-bg .gpa-table-row:nth-child(even) {
+  background: rgba(0, 0, 0, 0.3);
+}
+.inner-bg .gpa-table-row:hover {
+  background: rgba(255, 0, 0, 0.15);
+}
+.inner-bg .gpa-summary-bar {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #fff;
+}
+.inner-bg .gpa-summary-gpa strong {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+.inner-bg .gpa-text-muted {
+  color: var(--muted);
+}
+.inner-bg .select-course option {
+  background: #1a0000;
 }
 
 /* --- Phones --- */
@@ -492,12 +542,6 @@ textarea {
   }
   .gpa-select-row {
     grid-template-columns: 1fr;
-  }
-  .dash-grid {
-    grid-template-columns: 1fr;
-  }
-  .dash-menu {
-    order: -1;
   }
   .gpa-select-buttons .red-btn {
     flex: 1;
