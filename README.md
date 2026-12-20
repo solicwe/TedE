@@ -41,7 +41,7 @@ src/
   data/store.js           the in-browser database
   lib/grades.js           grade points, GPA, GPAX, per-term results
   components/             Login, SignUp, Dashboard, Calculator (GPA, GPAX), Leaderboard, Files
-  theme.css               colours, titles, buttons, fields and tables shared by every screen
+  theme.css               the dashboard's look (frame, glass buttons, fields, boxes) applied to every other screen
 ```
 
 ## Changes from the course version
@@ -53,7 +53,7 @@ src/
 - The box opens by itself; before, a first-time visitor saw only the logo and had to guess to click it.
 - One shared theme for titles, buttons, fields, messages and tables, which had drifted apart between screens; phone layouts fixed.
 - Sign-in and sign-up screens in Thai, like the rest of the app, on the same dark panel.
-- The dashboard uses the same frame, cards and buttons as the other screens; on phones the Files button was cut off and could not be reached.
+- The dashboard keeps its original look (profile box, glass buttons), and the other screens now take that look: the same framed box, glass buttons, red-edged fields and dark boxes. On phones the three menu buttons sit in one row, so Files can be reached.
 - Profile editing uses separate first and last name fields instead of guessing them from one line.
 - Runs on any system: the entry file name and the committed `node_modules` only worked on Windows.
 
